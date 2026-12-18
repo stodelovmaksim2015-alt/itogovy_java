@@ -17,6 +17,7 @@ import com.mediaportal.repository.CommentRepository;
 import org.bson.types.ObjectId;
 
 import java.util.UUID;
+import java.util.Map;
 
 import static org.hamcrest.Matchers.hasItem;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -252,6 +253,34 @@ class MediaportalApplicationTests {
 
         assertFalse(comments.existsById(new ObjectId(podcastComment)));
         assertFalse(comments.existsById(new ObjectId(episodeComment)));
+    }
+
+    @Test
+    void openApiDocumentsAllOperations() throws Exception {
+        String json = mvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title").value("MediaPortal API"))
+                .andReturn().getResponse().getContentAsString();
+        Map<String, Map<String, Object>> paths = JsonPath.read(json, "$.paths");
+        int count = 0;
+        for (var entry : paths.entrySet()) {
+            for (var operation : entry.getValue().entrySet()) {
+                String expected = switch (operation.getKey()) {
+                    case "post" -> "201";
+                    case "delete" -> "204";
+                    case "get", "put" -> "200";
+                    default -> null;
+                };
+                if (expected != null) {
+                    count++;
+                    Map<?, ?> metadata = (Map<?, ?>) operation.getValue();
+                    Map<?, ?> responses = (Map<?, ?>) metadata.get("responses");
+                    org.junit.jupiter.api.Assertions.assertTrue(responses.containsKey(expected),
+                            entry.getKey() + " " + operation.getKey());
+                }
+            }
+        }
+        assertEquals(24, count);
     }
 
     private String createComment(String path, String text) throws Exception {
