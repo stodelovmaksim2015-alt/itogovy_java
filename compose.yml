@@ -1,13 +1,31 @@
 name: mediaportal
 
 services:
+  mediaportal-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mediaportal-app
+    environment:
+      DB_URL: jdbc:postgresql://mediaportal-postgres:5432/mediaportal
+      DB_USER: mediaportal_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      MONGODB_URI: mongodb://mediaportal-mongodb:27017/mediaportal_comments
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      mediaportal-postgres:
+        condition: service_healthy
+      mediaportal-mongodb:
+        condition: service_healthy
+
   mediaportal-postgres:
     image: postgres:17
     container_name: mediaportal-postgres
     environment:
       POSTGRES_DB: mediaportal
       POSTGRES_USER: mediaportal_user
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
@@ -17,6 +35,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
   mediaportal-mongodb:
     image: mongo:8.0
     container_name: mediaportal-mongodb

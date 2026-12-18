@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "MediaPortal API",
-    "description": "Run all 24 requests in order. The collection creates test content, saves ID variables, checks responses and deletes the content. The article deletion also removes its comment tree. No environment is required.",
+    "description": "Run all 24 requests in the supplied order. Test records are created and removed automatically. The article deletion also removes its comment tree. No environment is required.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -48,1088 +48,1063 @@
   ],
   "item": [
     {
-      "name": "Articles and comments",
-      "item": [
+      "name": "Create article",
+      "event": [
         {
-          "name": "Create article",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.unset(\"articleId\");"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-                  "if (pm.response.code === 201) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
-                  "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"articleId\", data.id);",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman article\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/articles",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Postman article\",\n  \"text\": \"REST API test\",\n  \"author\": \"Max\",\n  \"publicationDate\": \"2026-12-18\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"articleId\");"
+            ]
+          }
         },
         {
-          "name": "List articles",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"Created record is present\", function () { pm.expect(data).to.be.an(\"array\"); pm.expect(data.map(x => x.id)).to.include(pm.collectionVariables.get(\"articleId\")); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/articles"
-          },
-          "response": []
-        },
-        {
-          "name": "Get article",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"articleId\")); });",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman article\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/articles/{{articleId}}"
-          },
-          "response": []
-        },
-        {
-          "name": "Update article",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"articleId\")); });",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Updated article\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/articles/{{articleId}}",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Updated article\",\n  \"text\": \"REST API test\",\n  \"author\": \"Max\",\n  \"publicationDate\": \"2026-12-18\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Comments (MongoDB)",
-          "item": [
-            {
-              "name": "Create comment",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.collectionVariables.unset(\"commentId\");",
-                      "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-                      "if (pm.response.code === 201) {",
-                      "    const data = pm.response.json();",
-                      "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{24}$/); });",
-                      "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{24}$/.test(data.id)) pm.collectionVariables.set(\"commentId\", data.id);",
-                      "    pm.test(\"text matches\", function () { pm.expect(data.text).to.eql(\"Root comment\"); });",
-                      "    pm.test(\"Article ID matches\", function () { pm.expect(data.contentId).to.eql(pm.collectionVariables.get(\"articleId\")); });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/content/ARTICLE/{{articleId}}/comments",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"author\": \"Max\",\n  \"text\": \"Root comment\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Reply to comment",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.collectionVariables.unset(\"replyId\");",
-                      "if (!pm.collectionVariables.get(\"commentId\")) { throw new Error(\"Run the preceding create request to obtain commentId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-                      "if (pm.response.code === 201) {",
-                      "    const data = pm.response.json();",
-                      "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
-                      "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"replyId\", data.id);",
-                      "    pm.test(\"text matches\", function () { pm.expect(data.text).to.eql(\"First reply\"); });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/comments/{{commentId}}/replies",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"author\": \"Max\",\n  \"text\": \"First reply\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Reply to reply",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.collectionVariables.unset(\"nestedReplyId\");",
-                      "if (!pm.collectionVariables.get(\"commentId\")) { throw new Error(\"Run the preceding create request to obtain commentId\"); }",
-                      "if (!pm.collectionVariables.get(\"replyId\")) { throw new Error(\"Run the preceding create request to obtain replyId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-                      "if (pm.response.code === 201) {",
-                      "    const data = pm.response.json();",
-                      "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
-                      "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"nestedReplyId\", data.id);",
-                      "    pm.test(\"text matches\", function () { pm.expect(data.text).to.eql(\"Nested reply\"); });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/comments/{{commentId}}/replies/{{replyId}}/replies",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"author\": \"Max\",\n  \"text\": \"Nested reply\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Get comment tree",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                      "if (pm.response.code === 200) {",
-                      "    const data = pm.response.json();",
-                      "    pm.test(\"Nested tree matches\", function () { pm.expect(data).to.be.an(\"array\"); const root = data.find(x => x.id === pm.collectionVariables.get(\"commentId\")); pm.expect(root).to.exist; const reply = root.replies.find(x => x.id === pm.collectionVariables.get(\"replyId\")); pm.expect(reply).to.exist; const nested = reply.replies.find(x => x.id === pm.collectionVariables.get(\"nestedReplyId\")); pm.expect(nested).to.exist; pm.expect(nested.text).to.eql(\"Nested reply\"); });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/content/ARTICLE/{{articleId}}/comments"
-              },
-              "response": []
-            }
-          ]
-        },
-        {
-          "name": "Delete article",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
-                  "pm.test(\"Empty response\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
-                  "if (pm.response.code === 204) {",
-                  "    pm.collectionVariables.unset(\"articleId\");",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/articles/{{articleId}}"
-          },
-          "response": []
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
+              "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"articleId\", data.id);",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman article\"); });",
+              "}"
+            ]
+          }
         }
-      ]
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/articles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman article\",\n  \"text\": \"REST API test\",\n  \"author\": \"Max\",\n  \"publicationDate\": \"2026-12-18\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
     },
     {
-      "name": "Videos",
-      "item": [
+      "name": "List articles",
+      "event": [
         {
-          "name": "Create video",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.unset(\"videoId\");"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-                  "if (pm.response.code === 201) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
-                  "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"videoId\", data.id);",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman video\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/videos",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Postman video\",\n  \"url\": \"https://example.com/video.mp4\",\n  \"duration\": 120\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "List videos",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"Created record is present\", function () { pm.expect(data).to.be.an(\"array\"); pm.expect(data.map(x => x.id)).to.include(pm.collectionVariables.get(\"videoId\")); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/videos"
-          },
-          "response": []
-        },
-        {
-          "name": "Get video",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"videoId\")) { throw new Error(\"Run the preceding create request to obtain videoId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"videoId\")); });",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman video\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/videos/{{videoId}}"
-          },
-          "response": []
-        },
-        {
-          "name": "Update video",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"videoId\")) { throw new Error(\"Run the preceding create request to obtain videoId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"videoId\")); });",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Updated video\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/videos/{{videoId}}",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Updated video\",\n  \"url\": \"https://example.com/video.mp4\",\n  \"duration\": 180\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Delete video",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"videoId\")) { throw new Error(\"Run the preceding create request to obtain videoId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
-                  "pm.test(\"Empty response\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
-                  "if (pm.response.code === 204) {",
-                  "    pm.collectionVariables.unset(\"videoId\");",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/videos/{{videoId}}"
-          },
-          "response": []
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Created record is present\", function () { pm.expect(data).to.be.an(\"array\"); pm.expect(data.map(x => x.id)).to.include(pm.collectionVariables.get(\"articleId\")); });",
+              "}"
+            ]
+          }
         }
-      ]
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/articles"
+      },
+      "response": []
     },
     {
-      "name": "Podcasts and episodes",
-      "item": [
+      "name": "Get article",
+      "event": [
         {
-          "name": "Create podcast",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.unset(\"podcastId\");"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-                  "if (pm.response.code === 201) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
-                  "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"podcastId\", data.id);",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman podcast\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/podcasts",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Postman podcast\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
+            ]
+          }
         },
         {
-          "name": "List podcasts",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"Created record is present\", function () { pm.expect(data).to.be.an(\"array\"); pm.expect(data.map(x => x.id)).to.include(pm.collectionVariables.get(\"podcastId\")); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/podcasts"
-          },
-          "response": []
-        },
-        {
-          "name": "Get podcast",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"podcastId\")); });",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman podcast\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/podcasts/{{podcastId}}"
-          },
-          "response": []
-        },
-        {
-          "name": "Update podcast",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                  "if (pm.response.code === 200) {",
-                  "    const data = pm.response.json();",
-                  "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"podcastId\")); });",
-                  "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Updated podcast\"); });",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/podcasts/{{podcastId}}",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Updated podcast\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Episodes",
-          "item": [
-            {
-              "name": "Create episode",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.collectionVariables.unset(\"episodeId\");",
-                      "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-                      "if (pm.response.code === 201) {",
-                      "    const data = pm.response.json();",
-                      "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
-                      "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"episodeId\", data.id);",
-                      "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman episode\"); });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"episodeNumber\": 1,\n  \"title\": \"Postman episode\",\n  \"audioUrl\": \"https://example.com/episode.mp3\",\n  \"duration\": 120\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "List episodes",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                      "if (pm.response.code === 200) {",
-                      "    const data = pm.response.json();",
-                      "    pm.test(\"Created record is present\", function () { pm.expect(data).to.be.an(\"array\"); pm.expect(data.map(x => x.id)).to.include(pm.collectionVariables.get(\"episodeId\")); });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes"
-              },
-              "response": []
-            },
-            {
-              "name": "Get episode",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }",
-                      "if (!pm.collectionVariables.get(\"episodeId\")) { throw new Error(\"Run the preceding create request to obtain episodeId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                      "if (pm.response.code === 200) {",
-                      "    const data = pm.response.json();",
-                      "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"episodeId\")); });",
-                      "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman episode\"); });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes/{{episodeId}}"
-              },
-              "response": []
-            },
-            {
-              "name": "Update episode",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }",
-                      "if (!pm.collectionVariables.get(\"episodeId\")) { throw new Error(\"Run the preceding create request to obtain episodeId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-                      "if (pm.response.code === 200) {",
-                      "    const data = pm.response.json();",
-                      "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"episodeId\")); });",
-                      "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Updated episode\"); });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes/{{episodeId}}",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"episodeNumber\": 2,\n  \"title\": \"Updated episode\",\n  \"audioUrl\": \"https://example.com/episode.mp3\",\n  \"duration\": 120\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Delete episode",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }",
-                      "if (!pm.collectionVariables.get(\"episodeId\")) { throw new Error(\"Run the preceding create request to obtain episodeId\"); }"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
-                      "pm.test(\"Empty response\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
-                      "if (pm.response.code === 204) {",
-                      "    pm.collectionVariables.unset(\"episodeId\");",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes/{{episodeId}}"
-              },
-              "response": []
-            }
-          ]
-        },
-        {
-          "name": "Delete podcast",
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
-                  "pm.test(\"Empty response\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
-                  "if (pm.response.code === 204) {",
-                  "    pm.collectionVariables.unset(\"podcastId\");",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/podcasts/{{podcastId}}"
-          },
-          "response": []
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"articleId\")); });",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman article\"); });",
+              "}"
+            ]
+          }
         }
-      ]
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/articles/{{articleId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Update article",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"articleId\")); });",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Updated article\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/articles/{{articleId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated article\",\n  \"text\": \"REST API test\",\n  \"author\": \"Max\",\n  \"publicationDate\": \"2026-12-18\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create comment",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"commentId\");",
+              "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{24}$/); });",
+              "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{24}$/.test(data.id)) pm.collectionVariables.set(\"commentId\", data.id);",
+              "    pm.test(\"text matches\", function () { pm.expect(data.text).to.eql(\"Root comment\"); });",
+              "    pm.test(\"Article ID matches\", function () { pm.expect(data.contentId).to.eql(pm.collectionVariables.get(\"articleId\")); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/content/ARTICLE/{{articleId}}/comments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author\": \"Max\",\n  \"text\": \"Root comment\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reply to comment",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"replyId\");",
+              "if (!pm.collectionVariables.get(\"commentId\")) { throw new Error(\"Run the preceding create request to obtain commentId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
+              "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"replyId\", data.id);",
+              "    pm.test(\"text matches\", function () { pm.expect(data.text).to.eql(\"First reply\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/comments/{{commentId}}/replies",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author\": \"Max\",\n  \"text\": \"First reply\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reply to reply",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"nestedReplyId\");",
+              "if (!pm.collectionVariables.get(\"commentId\")) { throw new Error(\"Run the preceding create request to obtain commentId\"); }",
+              "if (!pm.collectionVariables.get(\"replyId\")) { throw new Error(\"Run the preceding create request to obtain replyId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
+              "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"nestedReplyId\", data.id);",
+              "    pm.test(\"text matches\", function () { pm.expect(data.text).to.eql(\"Nested reply\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/comments/{{commentId}}/replies/{{replyId}}/replies",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author\": \"Max\",\n  \"text\": \"Nested reply\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get comment tree",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Nested tree matches\", function () { pm.expect(data).to.be.an(\"array\"); const root = data.find(x => x.id === pm.collectionVariables.get(\"commentId\")); pm.expect(root).to.exist; const reply = root.replies.find(x => x.id === pm.collectionVariables.get(\"replyId\")); pm.expect(reply).to.exist; const nested = reply.replies.find(x => x.id === pm.collectionVariables.get(\"nestedReplyId\")); pm.expect(nested).to.exist; pm.expect(nested.text).to.eql(\"Nested reply\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/content/ARTICLE/{{articleId}}/comments"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete article",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"articleId\")) { throw new Error(\"Run the preceding create request to obtain articleId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
+              "pm.test(\"Empty response\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
+              "if (pm.response.code === 204) {",
+              "    pm.collectionVariables.unset(\"articleId\");",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/articles/{{articleId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Create video",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"videoId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
+              "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"videoId\", data.id);",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman video\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/videos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman video\",\n  \"url\": \"https://example.com/video.mp4\",\n  \"duration\": 120\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List videos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Created record is present\", function () { pm.expect(data).to.be.an(\"array\"); pm.expect(data.map(x => x.id)).to.include(pm.collectionVariables.get(\"videoId\")); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/videos"
+      },
+      "response": []
+    },
+    {
+      "name": "Get video",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"videoId\")) { throw new Error(\"Run the preceding create request to obtain videoId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"videoId\")); });",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman video\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/videos/{{videoId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Update video",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"videoId\")) { throw new Error(\"Run the preceding create request to obtain videoId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"videoId\")); });",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Updated video\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/videos/{{videoId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated video\",\n  \"url\": \"https://example.com/video.mp4\",\n  \"duration\": 180\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete video",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"videoId\")) { throw new Error(\"Run the preceding create request to obtain videoId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
+              "pm.test(\"Empty response\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
+              "if (pm.response.code === 204) {",
+              "    pm.collectionVariables.unset(\"videoId\");",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/videos/{{videoId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Create podcast",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"podcastId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
+              "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"podcastId\", data.id);",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman podcast\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman podcast\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List podcasts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Created record is present\", function () { pm.expect(data).to.be.an(\"array\"); pm.expect(data.map(x => x.id)).to.include(pm.collectionVariables.get(\"podcastId\")); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts"
+      },
+      "response": []
+    },
+    {
+      "name": "Get podcast",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"podcastId\")); });",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman podcast\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts/{{podcastId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Update podcast",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"podcastId\")); });",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Updated podcast\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts/{{podcastId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated podcast\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create episode",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"episodeId\");",
+              "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Valid identifier\", function () { pm.expect(data.id).to.match(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/); });",
+              "    if (typeof data.id === \"string\" && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(data.id)) pm.collectionVariables.set(\"episodeId\", data.id);",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman episode\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"episodeNumber\": 1,\n  \"title\": \"Postman episode\",\n  \"audioUrl\": \"https://example.com/episode.mp3\",\n  \"duration\": 120\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List episodes",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Created record is present\", function () { pm.expect(data).to.be.an(\"array\"); pm.expect(data.map(x => x.id)).to.include(pm.collectionVariables.get(\"episodeId\")); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes"
+      },
+      "response": []
+    },
+    {
+      "name": "Get episode",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }",
+              "if (!pm.collectionVariables.get(\"episodeId\")) { throw new Error(\"Run the preceding create request to obtain episodeId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"episodeId\")); });",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Postman episode\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes/{{episodeId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Update episode",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }",
+              "if (!pm.collectionVariables.get(\"episodeId\")) { throw new Error(\"Run the preceding create request to obtain episodeId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"ID matches\", function () { pm.expect(data.id).to.eql(pm.collectionVariables.get(\"episodeId\")); });",
+              "    pm.test(\"title matches\", function () { pm.expect(data.title).to.eql(\"Updated episode\"); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes/{{episodeId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"episodeNumber\": 2,\n  \"title\": \"Updated episode\",\n  \"audioUrl\": \"https://example.com/episode.mp3\",\n  \"duration\": 120\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete episode",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }",
+              "if (!pm.collectionVariables.get(\"episodeId\")) { throw new Error(\"Run the preceding create request to obtain episodeId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
+              "pm.test(\"Empty response\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
+              "if (pm.response.code === 204) {",
+              "    pm.collectionVariables.unset(\"episodeId\");",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes/{{episodeId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete podcast",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"podcastId\")) { throw new Error(\"Run the preceding create request to obtain podcastId\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
+              "pm.test(\"Empty response\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
+              "if (pm.response.code === 204) {",
+              "    pm.collectionVariables.unset(\"podcastId\");",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/podcasts/{{podcastId}}"
+      },
+      "response": []
     }
   ]
 }
