@@ -1,0 +1,304 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="mediaportal-postgresql" name="PostgreSQL ERD">
+    <mxGraphModel dx="1268" dy="962" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="850" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;fontSize=25;fontStyle=1;" value="MediaPortal PostgreSQL ERD" vertex="1">
+          <mxGeometry height="42" width="1220" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="articles" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#8FA7BE;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" value="" vertex="1">
+          <mxGeometry height="209" width="520" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_title" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#DAE8F5;strokeColor=#8FA7BE;align=left;spacingLeft=12;fontSize=16;fontStyle=1;" value="articles" vertex="1">
+          <mxGeometry height="34" width="520" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_header_0" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Key" vertex="1">
+          <mxGeometry height="30" width="58" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_header_1" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Column" vertex="1">
+          <mxGeometry height="30" width="150" x="58" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_header_2" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Type" vertex="1">
+          <mxGeometry height="30" width="120" x="208" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_header_3" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Constraints" vertex="1">
+          <mxGeometry height="30" width="192" x="328" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r0_c0" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="PK" vertex="1">
+          <mxGeometry height="29" width="58" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r0_c1" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="id" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r0_c2" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="uuid" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r0_c3" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r1_c0" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r1_c1" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="title" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r1_c2" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="varchar(255)" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r1_c3" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · non-blank" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r2_c0" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r2_c1" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="text" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r2_c2" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="text" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r2_c3" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · non-blank" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r3_c0" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r3_c1" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="author" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r3_c2" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="varchar(255)" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r3_c3" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · non-blank" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r4_c0" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r4_c1" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="publication_date" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r4_c2" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="date" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="articles_r4_c3" parent="articles" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="videos" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#8FA7BE;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" value="" vertex="1">
+          <mxGeometry height="180" width="520" x="720" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_title" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#DAE8F5;strokeColor=#8FA7BE;align=left;spacingLeft=12;fontSize=16;fontStyle=1;" value="videos" vertex="1">
+          <mxGeometry height="34" width="520" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_header_0" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Key" vertex="1">
+          <mxGeometry height="30" width="58" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_header_1" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Column" vertex="1">
+          <mxGeometry height="30" width="150" x="58" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_header_2" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Type" vertex="1">
+          <mxGeometry height="30" width="120" x="208" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_header_3" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Constraints" vertex="1">
+          <mxGeometry height="30" width="192" x="328" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r0_c0" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="PK" vertex="1">
+          <mxGeometry height="29" width="58" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r0_c1" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="id" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r0_c2" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="uuid" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r0_c3" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r1_c0" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r1_c1" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="title" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r1_c2" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="varchar(255)" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r1_c3" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · non-blank" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r2_c0" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r2_c1" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="url" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r2_c2" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="varchar(2048)" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r2_c3" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · non-blank" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r3_c0" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r3_c1" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="duration" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r3_c2" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="integer" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_r3_c3" parent="videos" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · &amp;gt; 0" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#8FA7BE;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" value="" vertex="1">
+          <mxGeometry height="122" width="520" x="40" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_title" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#DAE8F5;strokeColor=#8FA7BE;align=left;spacingLeft=12;fontSize=16;fontStyle=1;" value="podcasts" vertex="1">
+          <mxGeometry height="34" width="520" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_header_0" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Key" vertex="1">
+          <mxGeometry height="30" width="58" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_header_1" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Column" vertex="1">
+          <mxGeometry height="30" width="150" x="58" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_header_2" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Type" vertex="1">
+          <mxGeometry height="30" width="120" x="208" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_header_3" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Constraints" vertex="1">
+          <mxGeometry height="30" width="192" x="328" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_r0_c0" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="PK" vertex="1">
+          <mxGeometry height="29" width="58" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_r0_c1" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="id" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_r0_c2" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="uuid" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_r0_c3" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_r1_c0" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_r1_c1" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="title" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_r1_c2" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="varchar(255)" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="podcasts_r1_c3" parent="podcasts" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · non-blank" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#8FA7BE;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" value="" vertex="1">
+          <mxGeometry height="230" width="520" x="720" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_title" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#DAE8F5;strokeColor=#8FA7BE;align=left;spacingLeft=12;fontSize=16;fontStyle=1;" value="podcast_episodes" vertex="1">
+          <mxGeometry height="34" width="520" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_header_0" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Key" vertex="1">
+          <mxGeometry height="30" width="58" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_header_1" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Column" vertex="1">
+          <mxGeometry height="30" width="150" x="58" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_header_2" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Type" vertex="1">
+          <mxGeometry height="30" width="120" x="208" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_header_3" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#EDF3F8;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontStyle=1;" value="Constraints" vertex="1">
+          <mxGeometry height="30" width="192" x="328" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r0_c0" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="PK" vertex="1">
+          <mxGeometry height="29" width="58" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r0_c1" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="id" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r0_c2" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="uuid" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r0_c3" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r1_c0" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="FK, UQ" vertex="1">
+          <mxGeometry height="29" width="58" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r1_c1" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="podcast_id" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r1_c2" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="uuid" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r1_c3" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r2_c0" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="UQ" vertex="1">
+          <mxGeometry height="29" width="58" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r2_c1" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="episode_number" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r2_c2" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="integer" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r2_c3" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · &amp;gt; 0" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r3_c0" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r3_c1" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="title" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r3_c2" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="varchar(255)" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r3_c3" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · non-blank" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r4_c0" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r4_c1" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="audio_url" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r4_c2" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="varchar(2048)" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r4_c3" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#FFFFFF;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · non-blank" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r5_c0" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#215A83;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="29" width="58" y="209" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r5_c1" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="duration" vertex="1">
+          <mxGeometry height="29" width="150" x="58" y="209" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r5_c2" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="integer" vertex="1">
+          <mxGeometry height="29" width="120" x="208" y="209" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_episodes_r5_c3" parent="podcast_episodes" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;fillColor=#F7FAFC;strokeColor=#D0DCE7;align=left;spacingLeft=8;fontSize=12;fontColor=#172B40;" value="not null · &amp;gt; 0" vertex="1">
+          <mxGeometry height="29" width="192" x="328" y="209" as="geometry" />
+        </mxCell>
+        <mxCell id="podcast_to_episodes" edge="1" parent="1" source="podcasts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#305E80;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.193;entryPerimeter=1;" target="podcast_episodes" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality_one" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;fontSize=13;fontStyle=1;align=center;spacingLeft=0;" value="1" vertex="1">
+          <mxGeometry height="24" width="35" x="566" y="426" as="geometry" />
+        </mxCell>
+        <mxCell id="cardinality_many" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;fontSize=13;fontStyle=1;align=center;spacingLeft=0;" value="0..N" vertex="1">
+          <mxGeometry height="24" width="48" x="666" y="426" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;fontSize=15;fontStyle=1;" value="Legend" vertex="1">
+          <mxGeometry height="26" width="520" x="40" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="whiteSpace=wrap;html=1;rounded=0;fontFamily=Arial;fontColor=#172B40;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;fontSize=13;verticalAlign=top;spacingTop=4;" value="PK — primary key&lt;br&gt;FK — foreign key&lt;br&gt;UQ — composite unique constraint (podcast_id, episode_number)&lt;br&gt;All fields are required; duration is stored in seconds.&lt;br&gt;Content IDs are generated by JPA (UUID)." vertex="1">
+          <mxGeometry height="113" width="520" x="40" y="590" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
