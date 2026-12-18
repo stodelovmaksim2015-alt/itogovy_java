@@ -11,6 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.context.ApplicationEventPublisher;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -28,11 +29,14 @@ class ArticleServiceTest {
     @Mock
     private ArticleRepository repository;
 
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
+
     private ArticleService service;
 
     @BeforeEach
     void setUp() {
-        service = new ArticleService(repository, new ArticleMapper());
+        service = new ArticleService(repository, new ArticleMapper(), eventPublisher);
     }
 
     @Test

@@ -6,6 +6,8 @@ import com.mediaportal.entity.Article;
 import com.mediaportal.exception.ResourceNotFoundException;
 import com.mediaportal.mapper.ArticleMapper;
 import com.mediaportal.repository.ArticleRepository;
+import com.mediaportal.enums.ContentType;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,10 +19,12 @@ import java.util.UUID;
 public class ArticleService {
     private final ArticleRepository repository;
     private final ArticleMapper mapper;
+    private final ApplicationEventPublisher eventPublisher;
 
-    public ArticleService(ArticleRepository repository, ArticleMapper mapper) {
+    public ArticleService(ArticleRepository repository, ArticleMapper mapper, ApplicationEventPublisher eventPublisher) {
         this.repository = repository;
         this.mapper = mapper;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -49,6 +53,7 @@ public class ArticleService {
     @Transactional
     public void delete(UUID id) {
         repository.delete(findById(id));
+        eventPublisher.publishEvent(new ContentDeletedEvent(ContentType.ARTICLE, id));
     }
 
     private Article findById(UUID id) {

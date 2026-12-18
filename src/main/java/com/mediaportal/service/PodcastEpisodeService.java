@@ -9,6 +9,8 @@ import com.mediaportal.exception.ResourceNotFoundException;
 import com.mediaportal.mapper.PodcastEpisodeMapper;
 import com.mediaportal.repository.PodcastEpisodeRepository;
 import com.mediaportal.repository.PodcastRepository;
+import com.mediaportal.enums.ContentType;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,13 +23,15 @@ public class PodcastEpisodeService {
     private final PodcastRepository podcastRepository;
     private final PodcastEpisodeRepository episodeRepository;
     private final PodcastEpisodeMapper mapper;
+    private final ApplicationEventPublisher eventPublisher;
 
     public PodcastEpisodeService(PodcastRepository podcastRepository,
                                  PodcastEpisodeRepository episodeRepository,
-                                 PodcastEpisodeMapper mapper) {
+                                 PodcastEpisodeMapper mapper, ApplicationEventPublisher eventPublisher) {
         this.podcastRepository = podcastRepository;
         this.episodeRepository = episodeRepository;
         this.mapper = mapper;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -68,6 +72,7 @@ public class PodcastEpisodeService {
     public void delete(UUID podcastId, UUID episodeId) {
         findPodcast(podcastId);
         episodeRepository.delete(findEpisode(podcastId, episodeId));
+        eventPublisher.publishEvent(new ContentDeletedEvent(ContentType.PODCAST_EPISODE, episodeId));
     }
 
     private Podcast findPodcast(UUID podcastId) {

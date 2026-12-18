@@ -6,6 +6,8 @@ import com.mediaportal.entity.Video;
 import com.mediaportal.exception.ResourceNotFoundException;
 import com.mediaportal.mapper.VideoMapper;
 import com.mediaportal.repository.VideoRepository;
+import com.mediaportal.enums.ContentType;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,10 +19,12 @@ import java.util.UUID;
 public class VideoService {
     private final VideoRepository repository;
     private final VideoMapper mapper;
+    private final ApplicationEventPublisher eventPublisher;
 
-    public VideoService(VideoRepository repository, VideoMapper mapper) {
+    public VideoService(VideoRepository repository, VideoMapper mapper, ApplicationEventPublisher eventPublisher) {
         this.repository = repository;
         this.mapper = mapper;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -49,6 +53,7 @@ public class VideoService {
     @Transactional
     public void delete(UUID id) {
         repository.delete(findById(id));
+        eventPublisher.publishEvent(new ContentDeletedEvent(ContentType.VIDEO, id));
     }
 
     private Video findById(UUID id) {

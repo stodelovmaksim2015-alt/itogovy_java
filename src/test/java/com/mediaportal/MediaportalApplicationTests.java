@@ -12,11 +12,15 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import org.testcontainers.mongodb.MongoDBContainer;
+import com.mediaportal.repository.CommentRepository;
+import org.bson.types.ObjectId;
 
 import java.util.UUID;
 
 import static org.hamcrest.Matchers.hasItem;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -32,6 +36,13 @@ class MediaportalApplicationTests {
     @Container
     @ServiceConnection
     static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17");
+
+    @Container
+    @ServiceConnection
+    static final MongoDBContainer mongo = new MongoDBContainer("mongo:8.0");
+
+    @Autowired
+    private CommentRepository comments;
 
     @Autowired
     private MockMvc mvc;
@@ -179,6 +190,82 @@ class MediaportalApplicationTests {
                 "select count(*) from flyway_schema_history where version = '1' and success = true",
                 Long.class);
         assertEquals(1L, count.longValue());
+    }
+
+    @Test
+    void createsCommentTreeAndCleansUpAfterArticleDeletion() throws Exception {
+        String articleId = create("/api/articles", """
+                {"title":"Comment article","text":"Text","author":"Max","publicationDate":"2026-12-18"}
+                """);
+        String path = "/api/content/ARTICLE/" + articleId + "/comments";
+        String commentId = createComment(path, "Root");
+        String replyId = createComment("/api/comments/" + commentId + "/replies", "First reply");
+        createComment("/api/comments/" + commentId + "/replies/" + replyId + "/replies", "Nested reply");
+
+        mvc.perform(get(path)).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(commentId))
+                .andExpect(jsonPath("$[0].replies[0].id").value(replyId))
+                .andExpect(jsonPath("$[0].replies[0].replies[0].text").value("Nested reply"));
+
+        mvc.perform(delete("/api/articles/{id}", articleId)).andExpect(status().isNoContent());
+        assertFalse(comments.existsById(new ObjectId(commentId)));
+        mvc.perform(get(path)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void checksCommentValidationAndMissingResources() throws Exception {
+        mvc.perform(post("/api/content/ARTICLE/{id}/comments", UUID.randomUUID())
+                .contentType(MediaType.APPLICATION_JSON).content(commentBody("Root")))
+                .andExpect(status().isNotFound());
+        mvc.perform(post("/api/comments/not-an-object-id/replies")
+                .contentType(MediaType.APPLICATION_JSON).content(commentBody("Reply")))
+                .andExpect(status().isBadRequest());
+        mvc.perform(post("/api/comments/{id}/replies", new ObjectId().toHexString())
+                .contentType(MediaType.APPLICATION_JSON).content(commentBody("Reply")))
+                .andExpect(status().isNotFound());
+        String videoId = create("/api/videos", """
+                {"title":"Comment video","url":"https://example.com/video.mp4","duration":60}
+                """);
+        mvc.perform(post("/api/content/VIDEO/{id}/comments", videoId)
+                .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.author").exists())
+                .andExpect(jsonPath("$.fieldErrors.text").exists());
+        String commentId = createComment("/api/content/VIDEO/" + videoId + "/comments", "Root");
+        mvc.perform(post("/api/comments/{id}/replies/{replyId}/replies", commentId, UUID.randomUUID())
+                .contentType(MediaType.APPLICATION_JSON).content(commentBody("Reply")))
+                .andExpect(status().isNotFound());
+        mvc.perform(delete("/api/videos/{id}", videoId)).andExpect(status().isNoContent());
+        assertFalse(comments.existsById(new ObjectId(commentId)));
+    }
+
+    @Test
+    void removesCommentsOnPodcastAndCascadingEpisodes() throws Exception {
+        String podcastId = create("/api/podcasts", """
+                {"title":"Comment podcast"}
+                """);
+        String episodeId = create("/api/podcasts/" + podcastId + "/episodes", episode(1));
+        String podcastComment = createComment("/api/content/PODCAST/" + podcastId + "/comments", "Podcast");
+        String episodeComment = createComment("/api/content/PODCAST_EPISODE/" + episodeId + "/comments", "Episode");
+
+        mvc.perform(delete("/api/podcasts/{id}", podcastId)).andExpect(status().isNoContent());
+
+        assertFalse(comments.existsById(new ObjectId(podcastComment)));
+        assertFalse(comments.existsById(new ObjectId(episodeComment)));
+    }
+
+    private String createComment(String path, String text) throws Exception {
+        String json = mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(commentBody(text)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").isString())
+                .andReturn().getResponse().getContentAsString();
+        return JsonPath.read(json, "$.id");
+    }
+
+    private String commentBody(String text) {
+        return """
+                {"author":"Max","text":"%s"}
+                """.formatted(text);
     }
 
     private String create(String path, String body) throws Exception {

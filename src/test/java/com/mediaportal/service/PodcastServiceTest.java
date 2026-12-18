@@ -12,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,11 +29,14 @@ class PodcastServiceTest {
     @Mock
     private PodcastRepository repository;
 
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
+
     private PodcastService service;
 
     @BeforeEach
     void setUp() {
-        service = new PodcastService(repository, new PodcastMapper(new PodcastEpisodeMapper()));
+        service = new PodcastService(repository, new PodcastMapper(new PodcastEpisodeMapper()), eventPublisher);
     }
 
     @Test

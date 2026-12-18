@@ -11,6 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.List;
 import java.util.Optional;
@@ -27,11 +28,14 @@ class VideoServiceTest {
     @Mock
     private VideoRepository repository;
 
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
+
     private VideoService service;
 
     @BeforeEach
     void setUp() {
-        service = new VideoService(repository, new VideoMapper());
+        service = new VideoService(repository, new VideoMapper(), eventPublisher);
     }
 
     @Test
